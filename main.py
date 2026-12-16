@@ -2,6 +2,9 @@
 """2 A.M. Bank Text: One Liner.
 
 Writes the entry text to entry.txt in the output directory.
+
+The joke: a specific impulse buy, a painfully exact balance, and an
+account whose voice stays deadpan bank-formal while judging you.
 """
 
 import os
@@ -19,8 +22,8 @@ def check(text: str) -> str:
         raise ValueError("text must not be empty")
     if len(text) > MAX_CHARS:
         raise ValueError(f"text too long: {len(text)} > {MAX_CHARS} chars")
-    if "\n" in text or "\r" in text:
-        raise ValueError("text must be a single line")
+    if "\n" in text or "\r" in text or "\t" in text:
+        raise ValueError("text must be a single line, no tabs")
     return text
 
 
